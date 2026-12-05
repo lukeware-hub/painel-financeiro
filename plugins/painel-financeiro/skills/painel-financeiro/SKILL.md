@@ -1,6 +1,6 @@
 ---
 name: painel-financeiro
-description: Cria e mantém um painel financeiro pessoal completo (abas Visão do mês, Plano para o azul e Crédito disponível) e lança contas a pagar, contas pagas, entradas a receber, saldo em conta e limites de crédito, sempre perguntando o que falta de forma simples. Use quando a pessoa pedir "criar painel financeiro", "painel de finanças", "dashboard financeiro", "controle de contas", ou disser coisas como "paguei a luz 230", "lança o aluguel", "recebi o salário", "meu saldo é", "tenho de limite no cartão", "como fecho o mês no azul".
+description: Cria e mantém um painel financeiro pessoal completo (abas Visão do mês, Plano para o azul e Crédito disponível) e lança contas a pagar, contas pagas, entradas a receber, saldo em conta e limites de crédito, sempre perguntando o que falta de forma simples. Também importa e exporta todos os dados entre painéis. Use quando a pessoa pedir "criar painel financeiro", "painel de finanças", "dashboard financeiro", "controle de contas", "importar" ou "exportar" dados financeiros, ou disser coisas como "paguei a luz 230", "lança o aluguel", "recebi o salário", "meu saldo é", "tenho de limite no cartão", "como fecho o mês no azul".
 ---
 
 # Painel Financeiro
@@ -23,12 +23,12 @@ Tudo vem de três listas de dados (veja `references/modelo-de-dados.md`):
 - `assets/dash-shim.js`: faz o painel funcionar como arquivo HTML comum.
 - `assets/exemplo/*.json`: dados de exemplo fictícios.
 - `scripts/fin.py`: lançamentos e geração do painel (`python fin.py --help`).
-- `references/`: modelo de dados, roteiro de perguntas, modo painel vivo do Claude e orientações financeiras.
+- `references/`: modelo de dados, roteiro de perguntas, modo painel vivo do Claude, importar e exportar, e orientações financeiras.
 
 Se esta skill foi instalada sem os arquivos (só o SKILL.md, por exemplo salva na conta do Claude), baixe-os da versão publicada:
 
 ```
-https://raw.githubusercontent.com/lukeware-hub/painel-financeiro/v1.0.0/plugins/painel-financeiro/skills/painel-financeiro/<caminho>
+https://raw.githubusercontent.com/lukeware-hub/painel-financeiro/v1.1.0/plugins/painel-financeiro/skills/painel-financeiro/<caminho>
 ```
 
 Ex.: `.../assets/painel.html`, `.../assets/dash-shim.js`, `.../scripts/fin.py`, `.../references/painel-vivo.md`.
@@ -89,6 +89,14 @@ A pessoa fala do jeito dela ("paguei a internet 190 cai dia 10"). Você entende,
 ### 7. Orientar ("como fecho no azul", "me ajuda como especialista")
 
 Leia `references/orientacoes.md`. Responda com números do painel, do maior impacto para o menor, e sempre com a ressalva curta de que são orientações gerais, não consultoria.
+
+### 8. Exportar ("exportar", "/export", "backup", "levar para outro painel")
+
+Leia `references/importar-exportar.md`. Gere um único arquivo JSON com tudo, do primeiro ao último mês (contas, entradas, saldos e crédito), ou CSV se a pessoa pedir. Entregue o arquivo e diga quantos lançamentos e de que mês a que mês. Lembre em uma linha que o arquivo tem dados pessoais.
+
+### 9. Importar ("importar", "/import", "trazer os dados de outro painel")
+
+Leia `references/importar-exportar.md`. Aceite o arquivo exportado, uma pasta com os três JSON, um CSV ou o link de outro painel vivo da pessoa. Mostre antes o que vai entrar (novos, atualizados, ignorados) e pergunte "juntar" (padrão) ou "substituir" se ela não disse. Depois atualize o painel e mostre o resumo.
 
 ## Depois de cada lançamento
 

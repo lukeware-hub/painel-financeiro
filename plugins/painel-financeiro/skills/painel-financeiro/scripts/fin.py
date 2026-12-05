@@ -19,6 +19,8 @@ Exemplos:
   python fin.py credito --nome "Cartão Azul" --tipo cartao --banco "Banco Azul" --pessoa PF --disponivel 1500
   python fin.py resumo --mes 2026-12
   python fin.py painel --saida ~/financas/painel.html
+  python fin.py exportar --saida ~/painel-financeiro.json      (ou --formato csv)
+  python fin.py importar ~/painel-financeiro.json --modo juntar   (ou --modo substituir, --simular)
 
 Use --pasta para escolher outra pasta de dados.
 """
@@ -260,6 +262,195 @@ def cmd_painel(a):
     print(f"Painel gerado: {saida}")
 
 
+# ---------------------------------------------------------------- exportar / importar
+FORMATO = "painel-financeiro"
+VERSAO_FORMATO = 1
+CAMPOS_CSV = {
+    "contas": ["mes", "item", "categoria", "status", "valor", "detalhe", "tipo"],
+    "saldoConta": ["data", "saldo", "obs"],
+    "credito": ["nome", "tipo", "banco", "pessoa", "disponivel"],
+}
+ARQUIVOS = {"contas": "contas.json", "saldoConta": "saldo_conta.json", "credito": "credito.json"}
+
+
+def pacote(contas, saldos, credito):
+    return {
+        "formato": FORMATO,
+        "versao": VERSAO_FORMATO,
+        "exportado_em": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat(),
+        "resumo": {
+            "contas": sum(1 for c in contas if c.get("tipo") != "receita"),
+            "entradas": sum(1 for c in contas if c.get("tipo") == "receita"),
+            "meses": sorted({c["mes"] for c in contas}),
+            "saldos": len(saldos),
+            "linhas_de_credito": len(credito),
+        },
+        "contas": contas,
+        "saldoConta": saldos,
+        "credito": credito,
+    }
+
+
+def norm_conta(r):
+    r = {k: (v.strip() if isinstance(v, str) else v) for k, v in r.items() if v not in (None, "")}
+    mes = str(r.get("mes", ""))
+    if re.fullmatch(r"\d{2}/\d{4}", mes):
+        mes = mes[3:] + "-" + mes[:2]
+    if not re.fullmatch(r"\d{4}-\d{2}", mes) or not r.get("item"):
+        raise ValueError(f"conta sem mês (AAAA-MM) ou sem nome: {r}")
+    receita = str(r.get("tipo", "")).lower() in ("receita", "entrada")
+    out = {"mes": mes, "item": str(r["item"]), "categoria": r.get("categoria") or ("Salário" if receita else "Outros"),
+           "status": r.get("status") or ("Recebido" if receita else "A pagar"), "valor": valor_br(r.get("valor", 0)),
+           "detalhe": r.get("detalhe", "")}
+    if receita:
+        out["tipo"] = "receita"
+    return out
+
+
+def norm_saldo(r):
+    data = str(r.get("data", "")).strip()
+    if re.fullmatch(r"\d{2}/\d{2}/\d{4}", data):
+        data = f"{data[6:]}-{data[3:5]}-{data[:2]}"
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", data):
+        raise ValueError(f"saldo sem data (AAAA-MM-DD): {r}")
+    return {"data": data, "saldo": valor_br(r.get("saldo", 0)), "obs": r.get("obs") or ""}
+
+
+def norm_credito(r):
+    if not r.get("nome"):
+        raise ValueError(f"crédito sem nome: {r}")
+    tipo = TIPOS_CREDITO.get(str(r.get("tipo", "")).lower(), r.get("tipo") or "Cartão de crédito")
+    return {"nome": str(r["nome"]).strip(), "tipo": tipo, "banco": r.get("banco") or "",
+            "pessoa": (r.get("pessoa") or "PF").upper(), "disponivel": valor_br(r.get("disponivel", 0))}
+
+
+def ler_csv(caminho):
+    import csv
+    texto = Path(caminho).read_text(encoding="utf-8-sig")
+    amostra = texto[:2000]
+    sep = ";" if amostra.count(";") > amostra.count(",") else ","
+    return list(csv.DictReader(texto.splitlines(), delimiter=sep))
+
+
+def ler_origem(origem):
+    """Aceita: pacote .json do painel, pasta com os três JSON, lista JSON de contas, ou .csv de contas."""
+    origem = Path(origem).expanduser()
+    if origem.is_dir():
+        return {k: ler(origem, nome, []) for k, nome in ARQUIVOS.items()}
+    if origem.suffix.lower() == ".csv":
+        linhas = ler_csv(origem)
+        cab = set(linhas[0].keys()) if linhas else set()
+        if {"nome", "disponivel"} <= cab:
+            return {"contas": [], "saldoConta": [], "credito": linhas}
+        if {"data", "saldo"} <= cab:
+            return {"contas": [], "saldoConta": linhas, "credito": []}
+        return {"contas": linhas, "saldoConta": [], "credito": []}
+    dados = json.loads(origem.read_text(encoding="utf-8"))
+    if isinstance(dados, list):
+        return {"contas": dados, "saldoConta": [], "credito": []}
+    if dados.get("formato") not in (None, FORMATO):
+        sys.exit(f"Arquivo não é do Painel Financeiro (formato: {dados.get('formato')!r}).")
+    return {"contas": dados.get("contas", []),
+            "saldoConta": dados.get("saldoConta", dados.get("saldo_conta", [])),
+            "credito": dados.get("credito", [])}
+
+
+def juntar_dados(atual, novo, modo):
+    """modo 'substituir' troca tudo; 'juntar' atualiza por chave e mantém o resto."""
+    if modo == "substituir":
+        return novo, {"contas": len(novo["contas"]), "saldoConta": len(novo["saldoConta"]), "credito": len(novo["credito"])}, {}
+    chaves = {"contas": lambda r: (r["mes"], r["item"]), "saldoConta": lambda r: r["data"], "credito": lambda r: r["nome"]}
+    final, novos, atualizados = {}, {}, {}
+    for k, chave in chaves.items():
+        idx = {chave(r): i for i, r in enumerate(atual[k])}
+        lista = list(atual[k])
+        novos[k] = atualizados[k] = 0
+        for r in novo[k]:
+            if chave(r) in idx:
+                if lista[idx[chave(r)]] != r:
+                    lista[idx[chave(r)]] = r
+                    atualizados[k] += 1
+            else:
+                idx[chave(r)] = len(lista)
+                lista.append(r)
+                novos[k] += 1
+        final[k] = lista
+    final["saldoConta"].sort(key=lambda s: s["data"])
+    final["credito"].sort(key=lambda c: -c["disponivel"])
+    return final, novos, atualizados
+
+
+def cmd_exportar(a):
+    contas = ler(a.pasta, "contas.json", [])
+    if a.de:
+        contas = [c for c in contas if c["mes"] >= mes_ok(a.de)]
+    if a.ate:
+        contas = [c for c in contas if c["mes"] <= mes_ok(a.ate)]
+    saldos = ler(a.pasta, "saldo_conta.json", [])
+    credito = ler(a.pasta, "credito.json", [])
+    hoje = dt.date.today().isoformat()
+    if a.formato == "csv":
+        import csv
+        pasta = Path(a.saida or (a.pasta / f"exportacao-{hoje}")).expanduser()
+        pasta.mkdir(parents=True, exist_ok=True)
+        for k, linhas in (("contas", contas), ("saldoConta", saldos), ("credito", credito)):
+            with open(pasta / ARQUIVOS[k].replace(".json", ".csv"), "w", newline="", encoding="utf-8-sig") as f:
+                w = csv.DictWriter(f, fieldnames=CAMPOS_CSV[k], delimiter=";", extrasaction="ignore")
+                w.writeheader()
+                for r in linhas:
+                    w.writerow({**r, **({"valor": f"{r['valor']:.2f}".replace('.', ',')} if 'valor' in r else {}),
+                                **({"saldo": f"{r['saldo']:.2f}".replace('.', ',')} if 'saldo' in r else {}),
+                                **({"disponivel": f"{r['disponivel']:.2f}".replace('.', ',')} if 'disponivel' in r else {})})
+        print(f"Exportado em CSV: {pasta}")
+    else:
+        saida = Path(a.saida or (a.pasta / f"painel-financeiro-{hoje}.json")).expanduser()
+        saida.parent.mkdir(parents=True, exist_ok=True)
+        saida.write_text(json.dumps(pacote(contas, saldos, credito), ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"Exportado: {saida}")
+    meses = sorted({c["mes"] for c in contas})
+    print(f"{len(contas)} lançamentos" + (f" de {meses[0]} a {meses[-1]}" if meses else "") +
+          f", {len(saldos)} saldos, {len(credito)} linhas de crédito.")
+
+
+def cmd_importar(a):
+    bruto = ler_origem(a.origem)
+    novo, erros = {"contas": [], "saldoConta": [], "credito": []}, []
+    for k, f in (("contas", norm_conta), ("saldoConta", norm_saldo), ("credito", norm_credito)):
+        for r in bruto.get(k, []):
+            try:
+                novo[k].append(f(dict(r)))
+            except ValueError as e:
+                erros.append(str(e))
+    # nomes repetidos no mesmo mês dentro do próprio arquivo
+    vistos = {}
+    for c in novo["contas"]:
+        base, n = c["item"], 2
+        while (c["mes"], c["item"]) in vistos:
+            c["item"] = f"{base} ({n})"; n += 1
+        vistos[(c["mes"], c["item"])] = True
+    atual = {k: ler(a.pasta, nome, []) for k, nome in ARQUIVOS.items()}
+    final, novos, atualizados = juntar_dados(atual, novo, a.modo)
+    if a.simular:
+        print("Simulação (nada foi gravado):")
+    else:
+        if any(atual.values()) and not a.sem_backup:
+            backup = a.pasta / f"backup-antes-de-importar-{dt.datetime.now().strftime('%Y%m%d-%H%M%S')}.json"
+            backup.write_text(json.dumps(pacote(*atual.values()), ensure_ascii=False, indent=1), encoding="utf-8")
+            print(f"Cópia de segurança: {backup}")
+        for k, nome in ARQUIVOS.items():
+            gravar(a.pasta, nome, final[k])
+    if a.modo == "substituir":
+        print(f"Substituído: {novos['contas']} lançamentos, {novos['saldoConta']} saldos, {novos['credito']} linhas de crédito.")
+    else:
+        print(f"Contas: {novos['contas']} novas, {atualizados['contas']} atualizadas · "
+              f"Saldos: {novos['saldoConta']} novos, {atualizados['saldoConta']} atualizados · "
+              f"Crédito: {novos['credito']} novas, {atualizados['credito']} atualizadas.")
+    if erros:
+        print(f"{len(erros)} linha(s) ignorada(s):", file=sys.stderr)
+        for e in erros[:10]:
+            print("  - " + e, file=sys.stderr)
+
+
 def gerar_html(dados, titulo="Finanças do Mês"):
     modelo = (ASSETS / "painel.html").read_text(encoding="utf-8")
     shim = (ASSETS / "dash-shim.js").read_text(encoding="utf-8")
@@ -351,6 +542,20 @@ def main():
     s = sp.add_parser("painel", help="gera o painel.html com os dados atuais")
     s.add_argument("--saida"); s.add_argument("--titulo", default="Finanças do Mês")
     s.set_defaults(fn=cmd_painel)
+
+    s = sp.add_parser("exportar", help="exporta todos os dados para um arquivo (JSON ou CSV)")
+    s.add_argument("--saida", help="arquivo .json (ou pasta, com --formato csv)")
+    s.add_argument("--formato", choices=["json", "csv"], default="json")
+    s.add_argument("--de", help="primeiro mês (AAAA-MM)"); s.add_argument("--ate", help="último mês (AAAA-MM)")
+    s.set_defaults(fn=cmd_exportar)
+
+    s = sp.add_parser("importar", help="importa dados de outro painel (JSON exportado, pasta ou CSV)")
+    s.add_argument("origem", help="arquivo .json exportado, pasta com os três JSON, ou .csv")
+    s.add_argument("--modo", choices=["juntar", "substituir"], default="juntar",
+                   help="juntar (padrão): soma e atualiza; substituir: troca tudo pelo arquivo")
+    s.add_argument("--simular", action="store_true", help="mostra o que mudaria, sem gravar")
+    s.add_argument("--sem-backup", action="store_true", help="não salva cópia antes de importar")
+    s.set_defaults(fn=cmd_importar)
 
     a = p.parse_args()
     a.fn(a)
