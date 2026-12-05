@@ -42,7 +42,7 @@ Também dá para pedir ao próprio Claude Code: *"instale o plugin painel-financ
 Copie a pasta da skill para a pasta global de skills:
 
 ```bash
-git clone --depth 1 --branch v1.1.0 https://github.com/lukeware-hub/painel-financeiro.git
+git clone --depth 1 --branch v1.2.0 https://github.com/lukeware-hub/painel-financeiro.git
 mkdir -p ~/.claude/skills
 cp -r painel-financeiro/plugins/painel-financeiro/skills/painel-financeiro ~/.claude/skills/
 ```
@@ -50,14 +50,14 @@ cp -r painel-financeiro/plugins/painel-financeiro/skills/painel-financeiro ~/.cl
 No Windows (PowerShell):
 
 ```powershell
-git clone --depth 1 --branch v1.1.0 https://github.com/lukeware-hub/painel-financeiro.git
+git clone --depth 1 --branch v1.2.0 https://github.com/lukeware-hub/painel-financeiro.git
 New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
 Copy-Item -Recurse painel-financeiro\plugins\painel-financeiro\skills\painel-financeiro "$HOME\.claude\skills\"
 ```
 
 ### Claude (app, Cowork, claude.ai)
 
-1. Baixe o `.zip` da skill na [página da release v1.1.0](https://github.com/lukeware-hub/painel-financeiro/releases/tag/v1.1.0) (`painel-financeiro-skill-v1.1.0.zip`).
+1. Baixe o `.zip` da skill na [página da release v1.2.0](https://github.com/lukeware-hub/painel-financeiro/releases/tag/v1.2.0) (`painel-financeiro-skill-v1.2.0.zip`).
 2. Em **Configurações → Capacidades → Skills**, envie o arquivo.
 
 No Claude app o painel é criado como um **artifact do tipo Dashboard**: fica salvo na sua conta, abre no celular e você pode compartilhar.
@@ -80,20 +80,20 @@ Basta falar com o Claude. Exemplos:
 | "exporta todos os meus dados" | Gera o arquivo com tudo para levar a outro painel. |
 | "importa esse arquivo no meu painel" | Mostra o que vai entrar, pergunta juntar ou substituir e atualiza. |
 
-No Claude Code também há comandos prontos:
+No Claude Code também há comandos prontos, todos com o prefixo `fin-`:
 
 | Comando | Para quê |
 |---|---|
-| `/criar-painel` | Cria o painel com perguntas |
-| `/lancar-conta` | Conta a pagar ou paga |
-| `/lancar-receita` | Entrada (salário, renda extra) |
-| `/lancar-saldo` | Saldo da conta |
-| `/lancar-credito` | Limites de crédito |
-| `/plano-azul` | Orientações para fechar no azul |
-| `/import` | Importa todos os dados de outro painel (arquivo exportado, pasta, CSV ou link) |
-| `/export` | Exporta todos os dados, do primeiro ao último mês (JSON ou CSV) |
+| `/fin-criar-painel` | Cria o painel com perguntas |
+| `/fin-lancar-conta` | Conta a pagar ou paga |
+| `/fin-lancar-receita` | Entrada (salário, renda extra) |
+| `/fin-lancar-saldo` | Saldo da conta |
+| `/fin-lancar-credito` | Limites de crédito |
+| `/fin-plano-azul` | Orientações para fechar no azul |
+| `/fin-import` | Importa todos os dados de outro painel (arquivo exportado, pasta, CSV ou link) |
+| `/fin-export` | Exporta todos os dados, do primeiro ao último mês (JSON ou CSV) |
 
-O Claude Code já tem um `/export` próprio (exporta a conversa). Se ele abrir no lugar do painel, use o nome completo: `/painel-financeiro:export` (e `/painel-financeiro:import`). Ou simplesmente peça: *"exporta meus dados financeiros"*.
+Todos os comandos começam com **`fin-`**: digite `/fin` e o Claude Code lista só os comandos do painel. Se outro plugin tiver um comando com o mesmo nome, use o nome completo, por exemplo `/painel-financeiro:fin-export`.
 
 ## Importar e exportar
 
@@ -135,7 +135,7 @@ python $S/fin.py importar arquivo.json                  # junta (ou --modo subst
 .claude-plugin/marketplace.json          marketplace lukeware-hub
 plugins/painel-financeiro/
   .claude-plugin/plugin.json
-  commands/                              /criar-painel, /lancar-*, /plano-azul, /import, /export
+  commands/                              /fin-criar-painel, /fin-lancar-*, /fin-plano-azul, /fin-import, /fin-export
   skills/painel-financeiro/
     SKILL.md                             instruções da skill
     assets/painel.html                   o painel (3 abas)
