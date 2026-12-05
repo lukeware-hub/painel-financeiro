@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.3.0 — 2026-12-04
+
+- Repositório, marketplace e plugin renomeados para `plugin-painel-financeiro` (antes o marketplace se chamava `lukeware-hub`). Instale com `claude plugin install plugin-painel-financeiro@plugin-painel-financeiro`.
+- README reescrito (EN e pt-BR).
+
 ## v1.2.0 — 2026-12-05
 
 - Todos os comandos agora têm o prefixo `fin-`, para achar fácil e não conflitar com comandos do Claude Code ou de outros plugins:

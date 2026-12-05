@@ -1,15 +1,26 @@
 {
-  "name": "lukeware-hub",
-  "owner": { "name": "lukeware-hub", "url": "https://github.com/lukeware-hub" },
-  "metadata": { "description": "Plugins públicos da lukeware-hub para Claude Code e Claude." },
+  "name": "plugin-painel-financeiro",
+  "owner": {
+    "name": "lukeware-hub",
+    "url": "https://github.com/lukeware-hub"
+  },
+  "metadata": {
+    "description": "Plugins públicos da lukeware-hub para Claude Code e Claude."
+  },
   "plugins": [
     {
-      "name": "painel-financeiro",
+      "name": "plugin-painel-financeiro",
       "source": "./plugins/painel-financeiro",
       "description": "Painel financeiro pessoal com abas Visão do mês, Plano para o azul e Crédito disponível, e comandos para lançar contas, entradas, saldo e crédito.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "category": "productivity",
-      "keywords": ["finanças", "orçamento", "dashboard", "contas", "pt-BR"]
+      "keywords": [
+        "finanças",
+        "orçamento",
+        "dashboard",
+        "contas",
+        "pt-BR"
+      ]
     }
   ]
 }
