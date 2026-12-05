@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.4.0 — 2026-12-05
+
+- Painel mais responsivo no celular: em telas de até 600px as abas e os botões ficam um embaixo do outro, com largura total e 44px de altura; cards, listas e simulador viram uma coluna só.
+
 ## v1.3.0 — 2026-12-04
 
 - Repositório, marketplace e plugin renomeados para `plugin-painel-financeiro` (antes o marketplace se chamava `lukeware-hub`). Instale com `claude plugin install plugin-painel-financeiro@plugin-painel-financeiro`.
