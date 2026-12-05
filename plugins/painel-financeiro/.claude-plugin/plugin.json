@@ -1,6 +1,6 @@
 {
   "name": "painel-financeiro",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Cria e mantém um painel financeiro pessoal em português: contas a pagar e pagas, entradas, saldo em conta, crédito disponível e um plano para fechar o mês no azul.",
   "author": { "name": "lukeware-hub", "url": "https://github.com/lukeware-hub" },
   "homepage": "https://github.com/lukeware-hub/painel-financeiro",

@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.2.0 — 2026-12-05
+
+- Todos os comandos agora têm o prefixo `fin-`, para achar fácil e não conflitar com comandos do Claude Code ou de outros plugins:
+  `/fin-criar-painel`, `/fin-lancar-conta`, `/fin-lancar-receita`, `/fin-lancar-saldo`, `/fin-lancar-credito`, `/fin-plano-azul`, `/fin-import`, `/fin-export`.
+- Os nomes antigos (`/criar-painel`, `/import`, `/export`...) deixam de existir.
+
 ## v1.1.0 — 2026-12-05
 
 - Novo: importar e exportar todos os dados entre painéis.

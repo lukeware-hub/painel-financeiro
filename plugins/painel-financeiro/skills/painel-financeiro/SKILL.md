@@ -28,10 +28,14 @@ Tudo vem de três listas de dados (veja `references/modelo-de-dados.md`):
 Se esta skill foi instalada sem os arquivos (só o SKILL.md, por exemplo salva na conta do Claude), baixe-os da versão publicada:
 
 ```
-https://raw.githubusercontent.com/lukeware-hub/painel-financeiro/v1.1.0/plugins/painel-financeiro/skills/painel-financeiro/<caminho>
+https://raw.githubusercontent.com/lukeware-hub/painel-financeiro/v1.2.0/plugins/painel-financeiro/skills/painel-financeiro/<caminho>
 ```
 
 Ex.: `.../assets/painel.html`, `.../assets/dash-shim.js`, `.../scripts/fin.py`, `.../references/painel-vivo.md`.
+
+## Comandos
+
+No Claude Code, os atalhos desta skill têm o prefixo `fin-`: `/fin-criar-painel`, `/fin-lancar-conta`, `/fin-lancar-receita`, `/fin-lancar-saldo`, `/fin-lancar-credito`, `/fin-plano-azul`, `/fin-import` e `/fin-export`. Cada um abre o fluxo de mesmo nome abaixo. Pedidos em texto livre ("paguei a luz 230") funcionam do mesmo jeito.
 
 ## Escolha o modo
 
@@ -90,11 +94,11 @@ A pessoa fala do jeito dela ("paguei a internet 190 cai dia 10"). Você entende,
 
 Leia `references/orientacoes.md`. Responda com números do painel, do maior impacto para o menor, e sempre com a ressalva curta de que são orientações gerais, não consultoria.
 
-### 8. Exportar ("exportar", "/export", "backup", "levar para outro painel")
+### 8. Exportar ("exportar", "/fin-export", "backup", "levar para outro painel")
 
 Leia `references/importar-exportar.md`. Gere um único arquivo JSON com tudo, do primeiro ao último mês (contas, entradas, saldos e crédito), ou CSV se a pessoa pedir. Entregue o arquivo e diga quantos lançamentos e de que mês a que mês. Lembre em uma linha que o arquivo tem dados pessoais.
 
-### 9. Importar ("importar", "/import", "trazer os dados de outro painel")
+### 9. Importar ("importar", "/fin-import", "trazer os dados de outro painel")
 
 Leia `references/importar-exportar.md`. Aceite o arquivo exportado, uma pasta com os três JSON, um CSV ou o link de outro painel vivo da pessoa. Mostre antes o que vai entrar (novos, atualizados, ignorados) e pergunte "juntar" (padrão) ou "substituir" se ela não disse. Depois atualize o painel e mostre o resumo.
 
