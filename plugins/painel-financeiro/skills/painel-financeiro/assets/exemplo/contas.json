@@ -1,0 +1,229 @@
+[
+ {
+  "mes": "2026-11",
+  "item": "Salário",
+  "categoria": "Salário",
+  "status": "Recebido",
+  "valor": 9800.0,
+  "detalhe": "",
+  "tipo": "receita"
+ },
+ {
+  "mes": "2026-11",
+  "item": "Aluguel",
+  "categoria": "Moradia",
+  "status": "Pago",
+  "valor": 1800.0,
+  "detalhe": "Vence 05/11"
+ },
+ {
+  "mes": "2026-11",
+  "item": "Condomínio",
+  "categoria": "Moradia",
+  "status": "Pago",
+  "valor": 420.0,
+  "detalhe": "Vence 10/11"
+ },
+ {
+  "mes": "2026-11",
+  "item": "Energia",
+  "categoria": "Moradia",
+  "status": "Pago",
+  "valor": 210.35,
+  "detalhe": "Vence 14/11"
+ },
+ {
+  "mes": "2026-11",
+  "item": "Internet e celular",
+  "categoria": "Moradia",
+  "status": "Pago",
+  "valor": 189.9,
+  "detalhe": "Vence 08/11"
+ },
+ {
+  "mes": "2026-11",
+  "item": "Mercado",
+  "categoria": "Alimentação",
+  "status": "Pago",
+  "valor": 1350.0,
+  "detalhe": ""
+ },
+ {
+  "mes": "2026-11",
+  "item": "Escola",
+  "categoria": "Educação",
+  "status": "Pago",
+  "valor": 1100.0,
+  "detalhe": "Vence 10/11"
+ },
+ {
+  "mes": "2026-11",
+  "item": "Plano de saúde",
+  "categoria": "Saúde",
+  "status": "Pago",
+  "valor": 690.0,
+  "detalhe": "Vence 10/11"
+ },
+ {
+  "mes": "2026-11",
+  "item": "Financiamento do carro",
+  "categoria": "Transporte",
+  "status": "Pago",
+  "valor": 1290.0,
+  "detalhe": "Vence 16/11"
+ },
+ {
+  "mes": "2026-11",
+  "item": "Combustível",
+  "categoria": "Transporte",
+  "status": "Pago",
+  "valor": 420.0,
+  "detalhe": ""
+ },
+ {
+  "mes": "2026-11",
+  "item": "Cartão Azul",
+  "categoria": "Cartões",
+  "status": "Pago",
+  "valor": 1650.4,
+  "detalhe": "Vence 10/11"
+ },
+ {
+  "mes": "2026-11",
+  "item": "Cartão Verde",
+  "categoria": "Cartões",
+  "status": "Pago",
+  "valor": 780.1,
+  "detalhe": "Vence 05/11"
+ },
+ {
+  "mes": "2026-11",
+  "item": "Empréstimo pessoal",
+  "categoria": "Empréstimos",
+  "status": "Pago",
+  "valor": 612.3,
+  "detalhe": "Vence 20/11"
+ },
+ {
+  "mes": "2026-12",
+  "item": "Salário",
+  "categoria": "Salário",
+  "status": "Recebido",
+  "valor": 9800.0,
+  "detalhe": "",
+  "tipo": "receita"
+ },
+ {
+  "mes": "2026-12",
+  "item": "Aluguel",
+  "categoria": "Moradia",
+  "status": "Pago",
+  "valor": 1800.0,
+  "detalhe": "Vence 05/12"
+ },
+ {
+  "mes": "2026-12",
+  "item": "Condomínio",
+  "categoria": "Moradia",
+  "status": "A pagar",
+  "valor": 420.0,
+  "detalhe": "Vence 10/12"
+ },
+ {
+  "mes": "2026-12",
+  "item": "Energia",
+  "categoria": "Moradia",
+  "status": "Pago",
+  "valor": 265.9,
+  "detalhe": "Vence 14/12"
+ },
+ {
+  "mes": "2026-12",
+  "item": "Internet e celular",
+  "categoria": "Moradia",
+  "status": "Pago",
+  "valor": 189.9,
+  "detalhe": "Vence 08/12"
+ },
+ {
+  "mes": "2026-12",
+  "item": "Mercado",
+  "categoria": "Alimentação",
+  "status": "A pagar",
+  "valor": 1480.0,
+  "detalhe": ""
+ },
+ {
+  "mes": "2026-12",
+  "item": "Escola",
+  "categoria": "Educação",
+  "status": "Pago",
+  "valor": 1100.0,
+  "detalhe": "Vence 10/12"
+ },
+ {
+  "mes": "2026-12",
+  "item": "Plano de saúde",
+  "categoria": "Saúde",
+  "status": "A pagar",
+  "valor": 690.0,
+  "detalhe": "Vence 10/12"
+ },
+ {
+  "mes": "2026-12",
+  "item": "Financiamento do carro",
+  "categoria": "Transporte",
+  "status": "Pago",
+  "valor": 1290.0,
+  "detalhe": "Vence 16/12"
+ },
+ {
+  "mes": "2026-12",
+  "item": "Combustível",
+  "categoria": "Transporte",
+  "status": "Pago",
+  "valor": 420.0,
+  "detalhe": ""
+ },
+ {
+  "mes": "2026-12",
+  "item": "Cartão Azul",
+  "categoria": "Cartões",
+  "status": "Pago",
+  "valor": 2140.75,
+  "detalhe": "Vence 10/12"
+ },
+ {
+  "mes": "2026-12",
+  "item": "Cartão Verde",
+  "categoria": "Cartões",
+  "status": "Pago",
+  "valor": 935.6,
+  "detalhe": "Vence 05/12"
+ },
+ {
+  "mes": "2026-12",
+  "item": "Empréstimo pessoal",
+  "categoria": "Empréstimos",
+  "status": "Pago",
+  "valor": 612.3,
+  "detalhe": "Vence 20/12"
+ },
+ {
+  "mes": "2026-12",
+  "item": "Ajuste de saldo",
+  "categoria": "Ajuste",
+  "status": "Recebido",
+  "valor": 3.15,
+  "detalhe": "",
+  "tipo": "receita"
+ },
+ {
+  "mes": "2027-01",
+  "item": "Farmácia",
+  "categoria": "Saúde",
+  "status": "A pagar",
+  "valor": 86.4,
+  "detalhe": "Compra 03/12 no Cartão Azul · vence 10/01/2027"
+ }
+]

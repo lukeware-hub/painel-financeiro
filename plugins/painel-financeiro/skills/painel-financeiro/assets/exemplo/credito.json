@@ -1,0 +1,30 @@
+[
+ {
+  "nome": "Empréstimo pré-aprovado Banco Azul",
+  "tipo": "Empréstimo pré-aprovado",
+  "banco": "Banco Azul",
+  "pessoa": "PF",
+  "disponivel": 8000.0
+ },
+ {
+  "nome": "Cartão Azul",
+  "tipo": "Cartão de crédito",
+  "banco": "Banco Azul",
+  "pessoa": "PF",
+  "disponivel": 2350.0
+ },
+ {
+  "nome": "Cartão Verde",
+  "tipo": "Cartão de crédito",
+  "banco": "Banco Verde",
+  "pessoa": "PF",
+  "disponivel": 1180.0
+ },
+ {
+  "nome": "Limite da conta Banco Azul",
+  "tipo": "Limite da conta (cheque especial)",
+  "banco": "Banco Azul",
+  "pessoa": "PF",
+  "disponivel": 800.0
+ }
+]
