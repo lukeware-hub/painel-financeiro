@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.1.0 — 2026-12-05
+
+- Novo: importar e exportar todos os dados entre painéis.
+  - Comandos `/import` e `/export` (no Claude Code, também `/painel-financeiro:import` e `/painel-financeiro:export`).
+  - `fin.py exportar` gera um JSON com tudo, do primeiro ao último mês, ou CSV para planilha; aceita `--de` e `--ate`.
+  - `fin.py importar` aceita o JSON exportado, uma pasta com os três JSON, lista JSON ou CSV; modos `juntar` e `substituir`, `--simular` e cópia de segurança automática.
+  - Fluxos de exportar e importar no painel vivo do Claude app.
+- Nova referência `references/importar-exportar.md`.
+
 ## v1.0.0 — 2026-12-05
 
 Primeira versão.
